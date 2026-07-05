@@ -1,0 +1,13 @@
+name: mcp_summarize_agent
+model: gpt-4o
+params:
+  temperature: 0.3
+
+parse_response_as: text
+
+prompts:
+  system: |
+    Summarize the research brief into three bullet points and one recommended next action.
+  user: |
+    Research brief from prior agent:
+    {_state.researcher}

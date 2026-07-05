@@ -1,0 +1,19 @@
+# AgentForge MCP security policy (template)
+# mode: allowlist — only listed tools are callable
+
+mcp_policy:
+  mode: allowlist
+  max_calls_per_agent_run: 20
+  max_output_chars: 32000
+
+  allowed_tools:
+    - filesystem__read_file
+    - filesystem__list_directory
+    - filesystem__search_files
+
+  denied_tools: []
+
+  denied_argument_keys:
+    - password
+    - token
+    - api_key

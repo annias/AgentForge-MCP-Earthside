@@ -1,0 +1,28 @@
+# Reference cog — MCP filesystem research pipeline
+# Requires MCP Bridge implementation (see docs/MCP_BRIDGE_IMPLEMENTATION_HANDOFF.md)
+
+cog:
+  name: MCPResearchCog
+  description: "Research with filesystem MCP tools, then summarize without tools"
+  trail_logging: true
+  chat_memory_enabled: false
+
+  mcp:
+    enabled: true
+    servers: [filesystem]
+    inherit_policy: true
+
+  agents:
+    - id: researcher
+      template_file: mcp_research_agent
+      type: agentforge.agent_tool.ToolEnabledAgent
+
+    - id: summarizer
+      template_file: mcp_summarize_agent
+
+  flow:
+    start: researcher
+    transitions:
+      researcher: summarizer
+      summarizer:
+        end: true

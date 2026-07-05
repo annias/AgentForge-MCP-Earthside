@@ -1,0 +1,20 @@
+name: mcp_research_agent
+model: gpt-4o
+params:
+  temperature: 0.2
+
+mcp:
+  enabled: true
+  servers: [filesystem]
+  max_rounds: 5
+  tool_mode: auto
+
+parse_response_as: text
+
+prompts:
+  system: |
+    You are a careful research assistant. Use filesystem tools to gather facts.
+    Only read paths under the project files directory. When you have enough context,
+    respond with a concise research brief (no tool calls in the final message).
+  user: |
+    Objective: {_ctx.objective}

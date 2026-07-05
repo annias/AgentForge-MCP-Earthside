@@ -1,0 +1,17 @@
+# AgentForge MCP server registry (template)
+# See docs/MCP_BRIDGE_IMPLEMENTATION_HANDOFF.md
+
+mcp:
+  enabled: true
+  default_timeout_sec: 30
+  max_tool_rounds: 8
+  log_tool_args: false
+
+  servers:
+    - id: filesystem
+      transport: stdio
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-filesystem", "./files"]
+      env: {}
+      cwd: "."
+      enabled: true
