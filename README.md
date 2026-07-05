@@ -39,8 +39,9 @@ Build agents and cognitive architectures (multi-agent systems) with:
 - **On-The-Fly Prompt Editing**: Modify prompts in real-time without restarting the system.
 - **OpenAI, Google & Anthropic API Support**: Integrate with popular LLM APIs.
 - **Open-Source Model Support**: Leverage local models through [Ollama](https://ollama.com) and [LMStudio](https://lmstudio.ai).
+- **MCP Bridge (v0.7.0)**: Secure tool execution via the [Model Context Protocol](https://modelcontextprotocol.io/) — `ToolEnabledAgent`, cog-level MCP pools, allowlist policy, and trail audit. Replaces the deprecated Actions/Tools system.
 
-> **Note:** Actions and tools are deprecated as of this release and will be replaced in a future version with a new system based on the MCP standard.
+> **Note:** Legacy Actions and Tools (`tools/`, `modules/actions.py`) are **deprecated** — use the **MCP bridge** instead. Configure servers in `.agentforge/settings/mcp.yaml`, enable tools on agents or cogs, and run `agentforge mcp list-tools`. See [MCP overview](docs/mcp/overview.md) and [implementation handoff](docs/MCP_BRIDGE_IMPLEMENTATION_HANDOFF.md).
 
 ---
 
@@ -64,7 +65,8 @@ Comprehensive documentation is available to help you get started and go deeper:
 - **[Personas](docs/personas/personas.md)**: Use personas to encapsulate agent identity, style, and reusable knowledge.
 - **[Settings](docs/settings/settings.md)**: Configure models, storage, and system behavior.
 - **[Storage](docs/storage/chroma_storage.md)**: **AgentForge** uses ChromaDB as its vector store implementation for memory.
-- **[Tools & Actions](docs/tools_and_actions/overview.md)**: *Deprecated*—will be replaced by an MCP-based system in a future release.
+- **[MCP Bridge](docs/mcp/overview.md)**: Secure MCP tool layer — configuration, `ToolEnabledAgent`, cog integration, CLI, and migration from deprecated Tools/Actions.
+- **[Tools & Actions](docs/tools_and_actions/overview.md)**: *Deprecated* — use [MCP Bridge](docs/mcp/overview.md) instead.
 - **[Utilities](docs/utils/utils_overview.md)**: Explore utility functions and tools that enhance the system's capabilities.
 
 ---
